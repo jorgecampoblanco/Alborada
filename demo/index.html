@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es-PE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Centro Médico Alborada</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div>
+        <strong
+          ><span class="mark"
+            ><svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z" /></svg></span
+          >Centro Médico Alborada</strong
+        ><span class="tag">Demostración local</span>
+      </div>
+    </header>
+    <main>
+      <span class="eyebrow">Consulta externa　 /　 PAC-02</span>
+      <h1>Agenda de consultas</h1>
+      <p>
+        Los profesionales y horarios son ficticios. Las reservas de prueba se
+        borran al recargar la página.
+      </p>
+      <div class="split">
+        <section class="panel stack">
+          <label
+            >Especialidad<select id="specialty">
+              <option>Medicina general</option>
+              <option>Pediatría</option>
+              <option>Odontología</option>
+            </select></label
+          >
+          <div class="row between">
+            <button id="prev" aria-label="Semana anterior">←</button
+            ><b id="range"></b
+            ><button id="next" aria-label="Semana siguiente">→</button>
+          </div>
+          <div id="days"></div>
+          <div id="doctor"></div>
+          <div id="times"></div>
+        </section>
+        <aside class="panel stack">
+          <div>
+            <span class="eyebrow">Paciente de prueba</span>
+            <h2>Mi cita</h2>
+            <div id="booking" aria-live="polite"></div>
+          </div>
+          <div id="choice"></div>
+          <div class="hours">
+            <strong>Horario de ejemplo</strong>
+            <p>
+              Lunes a sábado de 8:00 a 14:00. Domingos cerrado. Cada
+              especialidad tiene sus propios turnos.
+            </p>
+          </div>
+        </aside>
+      </div>
+      <dialog aria-labelledby="confirm">
+        <form method="dialog" class="stack">
+          <h2 id="confirm">¿Cancelar la cita de prueba?</h2>
+          <button value="stay">Mantener cita</button
+          ><button value="cancel" class="primary">Sí, cancelar</button>
+        </form>
+      </dialog>
+      <footer>Centro Médico Alborada　 /　 Proyecto académico · ISIL</footer>
+    </main>
+  </body>
+</html>
