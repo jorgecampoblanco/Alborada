@@ -460,3 +460,91 @@ body {
     font-size: 19px;
   }
 }
+
+.icon {
+  display: inline-block;
+  fill: currentColor;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+  flex: none;
+  pointer-events: none;
+}
+
+.week {
+  display: grid;
+  grid-template-columns: 48px 1fr 48px;
+  align-items: center;
+  gap: 6px;
+}
+#prev,
+#next {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--brand);
+}
+#prev:disabled,
+#next:disabled {
+  background: #f1f4f4;
+  color: #52696c;
+}
+#prev:enabled:hover,
+#next:enabled:hover,
+#prev:active,
+#next:active {
+  background: var(--brand);
+  color: white;
+}
+.period {
+  text-align: center;
+  display: grid;
+  gap: 2px;
+}
+#range {
+  font-size: clamp(16px, 2vw, 21px);
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+#range:first-letter {
+  text-transform: uppercase;
+}
+#interval {
+  font-size: 13px;
+}
+#days button {
+  position: relative;
+  border-radius: 14px;
+  border-color: transparent;
+}
+#days b {
+  line-height: 1.5;
+}
+#days button.closed:after {
+  content: "";
+  width: 14px;
+  height: 2px;
+  position: absolute;
+  bottom: 5px;
+  left: calc(50% - 7px);
+  background: currentColor;
+  border-radius: 2px;
+}
+#days button.closed[aria-pressed="false"] {
+  color: #6b5151;
+  background: #fcf1ee;
+}
+@media (max-width: 460px) {
+  #interval {
+    font-size: 11px;
+  }
+  #days button {
+    padding-inline: 0;
+    border-radius: 9px;
+  }
+}

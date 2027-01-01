@@ -25,16 +25,37 @@ function render() {
   $("#prev").disabled = week === 0;
   $("#next").disabled = week === 3;
   const first = 1 + week * 7;
-  $("#range").textContent = format(first) + " – " + format(first + 6);
+  const last = first + 6;
+  const month = new Intl.DateTimeFormat("es-PE", {
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+  const span = new Intl.DateTimeFormat("es-PE", {
+    day: "numeric",
+    month: "short",
+    timeZone: "UTC",
+  });
+  $("#range").textContent = month.formatRange(dateAt(first), dateAt(last));
+  $("#interval").textContent =
+    span.formatRange(dateAt(first), dateAt(last)) +
+    " · Semana " +
+    (week + 1) +
+    " de 4";
   $("#days").replaceChildren();
   for (let n = first; n < first + 7; n++) {
     const b = document.createElement("button");
     b.innerHTML =
       format(n, { weekday: "short" }) + "<b>" + dateAt(n).getUTCDate() + "</b>";
     b.setAttribute("aria-pressed", day === n);
+    b.tabIndex = day === n ? 0 : -1;
+    const closed =
+      !dateAt(n).getUTCDay() || (spec === 2 && dateAt(n).getUTCDay() === 6);
+    b.classList.toggle("closed", closed);
     b.setAttribute(
       "aria-label",
-      format(n, { weekday: "long", day: "numeric", month: "long" }),
+      format(n, { weekday: "long", day: "numeric", month: "long" }) +
+        (closed ? ", sin atención" : ""),
     );
     b.onclick = () => {
       day = n;
@@ -130,9 +151,22 @@ $("dialog").onclose = () => {
 $("dialog").onkeydown = (e) => {
   if (e.key === "Escape") $("dialog").returnValue = "stay";
 };
+$("#days").onkeydown = (event) => {
+  const step = { ArrowRight: 1, ArrowLeft: -1, ArrowUp: -7, ArrowDown: 7 }[
+    event.key
+  ];
+  if (!step) return;
+  event.preventDefault();
+  if (day + step < 1 || day + step > 28) return;
+  day += step;
+  week = Math.floor((day - 1) / 7);
+  time = "";
+  render();
+  $("#days [aria-pressed=true]").focus();
+};
 function move(step) {
   week += step;
-  day = week * 7 + 1;
+  day += step * 7;
   time = "";
   render();
 }
